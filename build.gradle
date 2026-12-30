@@ -1,0 +1,29 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.human'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+//라이브러리 의존성 주입
+dependencies {
+    testImplementation platform('org.junit:junit-bom:6.0.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    // Source: https://mvnrepository.com/artifact/com.mysql/mysql-connector-j
+
+    implementation("com.mysql:mysql-connector-j:8.4.0")
+    // Source: https://mvnrepository.com/artifact/org.projectlombok/lombok
+    compileOnly("org.projectlombok:lombok:1.18.48")
+    //컴파일 시점에서 어노테이션을 분석해 새로운 소스코드 자동으로 생성 하는 도구를 등록하는 설정
+    annotationProcessor("org.projectlombok:lombok:1.18.48")
+
+}
+
+test {
+    useJUnitPlatform()
+}
